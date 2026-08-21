@@ -71,7 +71,7 @@ export const Certifications: React.FC = () => {
       );
 
       // Animate Certification Cards with Stagger
-      certsRef.current.forEach((cert, i) => {
+      certsRef.current.forEach((cert) => {
         if (!cert) return;
         gsap.fromTo(cert,
           { opacity: 0, y: 40 },
