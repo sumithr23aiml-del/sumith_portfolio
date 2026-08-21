@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-newspaper-bg: #f4f1ea;
+  --color-newspaper-text: #1a1a1a;
+  --color-newspaper-accent: #333333;
+  --color-space-bg: #050505;
+  
+  --font-editorial: "Playfair Display", serif;
+  --font-modern: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply m-0 p-0 overflow-x-hidden;
+    background-color: var(--color-newspaper-bg);
+    color: var(--color-newspaper-text);
+    font-family: var(--font-modern);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-editorial);
+  }
+}
+
+/* Custom Utilities for the newspaper layout */
+@layer utilities {
+  .border-editorial {
+    @apply border-black/20;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.scroll-to-unwrap {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) scale(1);
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    padding: 18px 42px;
+    min-width: 250px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+
+    background: rgba(20,20,20,0.92);
+    color: white;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+        background 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.scroll-to-unwrap:hover {
+    transform: translateX(-50%) scale(1.08);
+}
+
+.scroll-to-unwrap span {
+    transition: transform 300ms ease;
+}
+
+.scroll-to-unwrap:hover span {
+    transform: translateY(3px);
+}
+
+/* Lenis default styling for correct behavior */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Skills Marquee Animations */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-fast {
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee 45s linear infinite;
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-slow-reverse {
+  animation: marquee-reverse 45s linear infinite;
+}
+
+.skill-row:hover .skill-track {
+  animation-play-state: paused;
+}
